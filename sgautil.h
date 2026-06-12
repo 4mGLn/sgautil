@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdbool.h>
 #include <sys/ipc.h>
 #include <sys/shm.h>
@@ -24,7 +25,22 @@
 #include <fcntl.h>
 #include <string.h>
 
+typedef enum {
+    TYPE_SHORT, TYPE_USHORT,
+    TYPE_INT,   TYPE_UINT,
+    TYPE_LONG,  TYPE_ULONG,
+    TYPE_FLOAT, TYPE_DOUBLE
+} CastType;
+
+typedef enum { FMT_HEX, FMT_DEC, FMT_OCT } OutputFmt;
+
+typedef struct {
+    bool      enabled;
+    CastType  type;
+    OutputFmt fmt;
+} TypedOpts;
+
 void *sga_attach(int shmid, unsigned long base_);
 bool checkSGArange(void *targetAddress, size_t readSize, int shmcount, void **sga_base, struct shmid_ds *shminfo);
-void printMemoryValues(const void *start, size_t size, size_t columns);
+void printMemoryValues(const void *start, size_t size, size_t columns, const TypedOpts *opts);
 int main(int argc, char *argv[]);

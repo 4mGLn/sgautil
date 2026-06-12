@@ -7,5 +7,8 @@ EXE = sgautil
 sgautil: $(MAIN)
 	$(CC) $(CFLAGS) -o $@ $(MAIN)
 
+static: $(MAIN)
+	$(CC) $(CFLAGS) -static -o $(EXE) $(MAIN)
+
 clean:
-	    rm -f $(EXE)
+	rm -f $(EXE)
